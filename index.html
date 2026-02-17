@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For You 💌</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500&family=Poppins:wght@300;500&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Poppins', sans-serif;
+    height: 100vh;
+    background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Floating particles */
+.particle {
+    position: absolute;
+    font-size: 18px;
+    animation: float 8s linear infinite;
+    opacity: 0.6;
+}
+
+@keyframes float {
+    0% { transform: translateY(100vh) scale(0.5); }
+    100% { transform: translateY(-10vh) scale(1.2); }
+}
+
+/* Flash Card */
+.card-container {
+    perspective: 1200px;
+    margin-bottom: 40px;
+}
+
+.card {
+    width: 360px;
+    height: 280px;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 1s;
+    cursor: pointer;
+}
+
+.card.flipped {
+    transform: rotateY(180deg);
+}
+
+.card-face {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 25px;
+    backdrop-filter: blur(20px);
+    background: rgba(255,255,255,0.15);
+    border: 2px solid rgba(255,255,255,0.4);
+    box-shadow: 0 0 30px rgba(255,105,180,0.6);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    backface-visibility: hidden;
+    padding: 20px;
+    text-align: center;
+}
+
+.card-front h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    color: white;
+}
+
+.card-front p {
+    color: white;
+}
+
+.card-back {
+    transform: rotateY(180deg);
+}
+
+.card-back p {
+    color: white;
+    font-size: 16px;
+}
+
+/* Collage */
+.collage {
+    display: flex;
+    gap: 8px;
+}
+
+.collage img {
+    width: 90px;
+    height: 90px;
+    border-radius: 15px;
+    object-fit: cover;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+
+/* Buttons */
+.buttons {
+    position: absolute;
+    bottom: 60px;
+    display: flex;
+    gap: 20px;
+}
+
+button {
+    padding: 12px 25px;
+    border-radius: 30px;
+    border: none;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+/* Yes button */
+.yes-btn {
+    background: linear-gradient(45deg, #ff4d6d, #ff85a2);
+    color: white;
+    box-shadow: 0 5px 20px rgba(255,0,100,0.4);
+}
+
+.yes-btn:hover {
+    transform: scale(1.1);
+}
+
+/* No button */
+.no-btn {
+    background: #555;
+    color: white;
+    position: relative;
+    overflow: visible;
+}
+
+/* Popup text inside No button */
+.popup-text {
+    position: absolute;
+    top: -35px;
+    left: 50%;
+    transform: translateX(-50%) scale(0.5);
+    background: rgba(255, 77, 109, 0.95);
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 14px;
+    white-space: nowrap;
+    opacity: 0;
+    transition: all 0.3s ease;
+}
+
+.popup-text.show {
+    opacity: 1;
+    transform: translateX(-50%) scale(1.1);
+}
+.rose-img {
+    width: 200px;          /* smaller size to fit neatly */
+    height: auto;         /* keep aspect ratio */
+    margin: 5px 0;        /* spacing above and below */
+    display: block;
+}
+
+</style>
+</head>
+<audio id="bgMusic" loop>
+    <source src="bymyside.mp3" type="audio/mpeg">
+</audio>
+
+<body>
+
+<script>
+/* Floating particles */
+const emojis = ["💖","✨","🌸","💗","💫"];
+for(let i=0; i<25; i++){
+    let particle = document.createElement("div");
+    particle.classList.add("particle");
+    particle.innerHTML = emojis[Math.floor(Math.random()*emojis.length)];
+    particle.style.left = Math.random() * 100 + "vw";
+    particle.style.animationDuration = (5 + Math.random()*5) + "s";
+    document.body.appendChild(particle);
+}
+</script>
+
+<!-- Flash Card -->
+<div class="card-container">
+    <div class="card" onclick="this.classList.toggle('flipped')">
+
+        <div class="card-face card-front">
+    <h2>For You 💌 Sowwwiiii 🧿</h2>
+    <!-- Rose bouquet image -->
+    <img src="rose1.png" alt="Red Rose Bouquet" class="rose-img">
+    <p>Click to open 🥺</p>
+</div>
+
+        <div class="card-face card-back">
+            <p>
+                I’m truly sorry 💔 For today lunch behaviour , i was waiting subh se apke call ke liye ✨, and apka call aya i am sorry i didn't payed attention 🙇🏻‍♂️ I was also as much excited as much you are 💝, jitna apko. batane ki excitement hoti utha hi mujhe sunne ki excitement hoti, i want ki aap bolte rho mai sunta rhu 🤞🏻✨<br>
+                This will never be repeated again 🙂‍↕️🤞🏻, Please forgive me 🥺💖
+            </p>
+
+            <div class="collage">
+                <img src="image2.jpg">
+                <img src="image1.jpg">
+                <img src="image3.jpg">
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<!-- Buttons -->
+<div class="buttons">
+    <button class="yes-btn" id="yesBtn">
+    Forgive Me? 🥺
+</button>
+
+
+    <button class="no-btn" id="noBtn">
+        No 🥀
+        <span class="popup-text" id="popupText">Please please 🥺💗</span>
+    </button>
+</div>
+
+<script>
+const noBtn = document.getElementById("noBtn");
+const popup = document.getElementById("popupText");
+const yesBtn = document.getElementById("yesBtn");
+const music = document.getElementById("bgMusic");
+
+/* NO button movement */
+noBtn.addEventListener("click", function() {
+
+    const x = Math.random() * 300 - 150;
+    const y = Math.random() * 200 - 100;
+
+    noBtn.style.transform = `translate(${x}px, ${y}px)`;
+
+    popup.classList.add("show");
+
+    setTimeout(() => {
+        popup.classList.remove("show");
+    }, 1000);
+});
+
+/* YES button music start */
+yesBtn.addEventListener("click", function() {
+    music.play();
+    alert("Ok Jannu 💕🥰");
+});
+</script>
+
+
+</body>
+</html>
